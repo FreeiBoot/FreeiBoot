@@ -27,8 +27,8 @@ DOING SO WILL INEVITABLY CAUSE YOU TO NEED TO RESTORE YOUR DEVICE, MAY LEAVE PER
 
 Compiling
 ---------------------------------------------------
-To run openiboot from recovery mode (a.k.a iboot), you’ll need to create an img3 image.
-To run openiboot from DFU mode, you'll need to create a bin.
+To run freeiboot from recovery mode (a.k.a iboot), you’ll need to create an img3 image.
+To run freeiboot from DFU mode, you'll need to create a bin.
 
 You will need a system capable of running x86 Linux binaries (Build requires scons, libssl, libpng, libcurl, libusb, libreadline and pthread). 
 
@@ -49,17 +49,20 @@ Change into the openiboot subfolder
 **For iPhone 3GS, run:**
 `scons iPhone3GS`
 
-**For iPhone 4, run:**
-`scons iPhone4`
+**For iPhone 4, run:** 
+`scons iPhone4` (indev barebones drivers)
 
 **For iPod Touch 4G, run:**
 `scons iPodTouch4G`
 
-**For iPad 1G, run:**
-`scons iPad1G`
+**For iPad 1G, run:** 
+`scons iPad1G` (indev barebones drivers)
 
 **For Apple TV 2G, run:**
 `scons aTV2G`
+
+**For iPhone 4s, run:**
+(indev)
 
 *Alternatively a Makefile has been provided in the openiboot subfolder should you prefer to use it this way - this is not covered by this README but is provided for your convenience should you wish to use it*
 
