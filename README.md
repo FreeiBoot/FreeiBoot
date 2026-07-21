@@ -62,8 +62,15 @@ Change into the openiboot subfolder
 **For Apple TV 2G, run:**
 `scons aTV2G`
 
-**For iPhone 4s, run:**
-(indev)
+
+(indev devices below)
+iPhone 4s
+iPhone 5
+iPhone 5c
+iPad 2G
+iPad 3G
+maybe iPad 4G if sep isnt there
+
 
 *Alternatively a Makefile has been provided in the openiboot subfolder should you prefer to use it this way - this is not covered by this README but is provided for your convenience should you wish to use it*
 
