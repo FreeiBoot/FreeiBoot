@@ -1,4 +1,4 @@
-iDroid Project openiBoot
+FreeDroid Project FreeiBoot
 ---------------------------------------------------
 	Copyright (C) 2008 David Wang (planetbeing). **thx david!!!*
 	Now 2026 FreeiBoot Devs!
@@ -20,9 +20,10 @@ NOTE: Version 0.3 and above will not boot iDroid 2.6.32 series kernels without a
 
 Warning
 ---------------------------------------------------
-IT IS STRONGLY ADVISED THAT YOU DO NOT ATTEMPT TO RUN NAND WRITE FUNCTIONS IN THE A4 VERSION AT THIS POINT IN TIME.
+IT IS STRONGLY ADVISED THAT YOU DO NOT ATTEMPT TO RUN NAND WRITE FUNCTIONS IN THE A4 VERSION AT THIS POINT IN TIME. 
+exactly read this before you do smth bad
 
-DOING SO WILL INEVITABLY CAUSE YOU TO NEED TO RESTORE YOUR DEVICE, MAY LEAVE PERMANENT NAND BLOCK DAMAGE AND MAY ALSO CAUSE GREMLINS TO CRAWL OUT OF YOUR ARSE.
+DOING SO WILL INEVITABLY CAUSE YOU TO NEED TO RESTORE YOUR DEVICE, MAY LEAVE PERMANENT NAND BLOCK DAMAGE AND MAY ALSO CAUSE GREMLINS TO CRAWL OUT OF YOUR ARSE. hehe bunghole
 
 (If you read this warning properly, really unless you know wtf you are looking at - leave it alone until we stablise it)
 
@@ -31,7 +32,7 @@ Compiling
 To run freeiboot from recovery mode (a.k.a iboot), you’ll need to create an img3 image.
 To run freeiboot from DFU mode, you'll need to create a bin.
 
-You will need a system capable of running x86 Linux binaries (Build requires scons, libssl, libpng, libcurl, libusb, libreadline and pthread). 
+You will need a system capable of running x86 Linux binaries (Build requires scons, libssl, libpng, libcurl, libusb, libreadline and pthread). (need to fix for modern linux)
 
 Change into the openiboot subfolder
 
@@ -76,7 +77,7 @@ maybe iPad 4G if sep isnt there
 
 Menu Configuration
 ---------------------------------------------------
-As of version 0.3 OpeniBoot now has a grub-style configurable menu system, OpeniBoot looks for /boot/menu.lst at boot.
+As of version 0.3 FreeiBoot now has a grub-style configurable menu system, OpeniBoot looks for /boot/menu.lst at boot.
 Below is an example menu.lst - put it in /boot (This section will be expanded upon at a later date, when newer device ports are further ahead)
 
 	title iOS
