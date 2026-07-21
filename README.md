@@ -61,16 +61,7 @@ Change into the openiboot subfolder
 `scons iPad1G` (indev barebones drivers)
 
 **For Apple TV 2G, run:**
-`scons aTV2G`
-
-
-(indev devices below)
-iPhone 4s
-iPhone 5
-iPhone 5c
-iPad 2G
-iPad 3G
-maybe iPad 4G if sep isnt there
+`scons aTV2G` (indev barebones drivers first three devices are the first few milestones)
 
 
 *Alternatively a Makefile has been provided in the openiboot subfolder should you prefer to use it this way - this is not covered by this README but is provided for your convenience should you wish to use it*
@@ -99,7 +90,7 @@ Please leave bug reports/pull requests in the Github tracker.
 For anything else leave stuff in issues
 
 
-Android Versions to be supported
+Android Versions to be supported probably likely never but matches the minimum performance will run shit probably
 ---------------------------------------------------
 Android 3 Honeycomb for iPad 1G
 Android 4 ICS aand Jellybean for iPhone 4s/4, iPad 2G
