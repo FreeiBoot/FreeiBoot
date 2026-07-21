@@ -1,6 +1,7 @@
 iDroid Project openiBoot
 ---------------------------------------------------
-	Copyright (C) 2008 David Wang (planetbeing).
+	Copyright (C) 2008 David Wang (planetbeing). **thx david!!!*
+	Now 2026 FreeiBoot Devs!
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
