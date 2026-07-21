@@ -1,6 +1,6 @@
 FreeDroid Project FreeiBoot
 ---------------------------------------------------
-	Copyright (C) 2008 David Wang (planetbeing). **thx david!!!*
+	Copyright (C) 2008 David Wang (planetbeing). **thx david!!!**
 	Now 2026 FreeiBoot Devs!
 
     This program is free software: you can redistribute it and/or modify
@@ -51,17 +51,19 @@ Change into the openiboot subfolder
 **For iPhone 3GS, run:**
 `scons iPhone3GS`
 
-**For iPhone 4, run:** 
-`scons iPhone4` (indev barebones drivers)
+**EXPERIMENTAL:**
 
-**For iPod Touch 4G, run:**
+**For iPhone 4, run:** 
+`scons iPhone4` (indev barebones drivers Milestone 2)
+
+**For iPod Touch 4G, run:** (indev barebones drivers Milestone 3)
 `scons iPodTouch4G`
 
 **For iPad 1G, run:** 
-`scons iPad1G` (indev barebones drivers)
+`scons iPad1G` (indev barebones drivers Milestone 1)
 
 **For Apple TV 2G, run:**
-`scons aTV2G` (indev barebones drivers first three devices are the first few milestones)
+`scons aTV2G` (indev barebones drivers Milestone 4)
 
 
 *Alternatively a Makefile has been provided in the openiboot subfolder should you prefer to use it this way - this is not covered by this README but is provided for your convenience should you wish to use it*
@@ -90,8 +92,8 @@ Please leave bug reports/pull requests in the Github tracker.
 For anything else leave stuff in issues
 
 
-Android Versions to be supported probably likely never but matches the minimum performance will run shit probably
+Android Versions to be supported for the milestones if the kernel would work
 ---------------------------------------------------
-Android 3 Honeycomb for iPad 1G
-Android 4 ICS aand Jellybean for iPhone 4s/4, iPad 2G
-Android 6 Marshmallow yum! for iPhone 5/5c maybe iPad 3 would run a bit slow... iPad 4 on the other hand has a 1.3 ghz clock speed with a gig of ram
+Android 2 Apple TV 2G (how will that work) iPod Touchy 4G
+Android 3 Honeycomb for iPad 1G linked to milestone 1
+Android 4 ICS aand Jellybean for iPhone 4
