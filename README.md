@@ -95,4 +95,11 @@ Reporting issues/requesting features
 --------------------------------------------------
 Please leave bug reports/pull requests in the Github tracker.
 
-For anything else, we can be found lurking in #idroid-dev on irc.freenode.net
+For anything else leave stuff in issues
+
+
+Android Versions to be supported
+---------------------------------------------------
+Android 3 Honeycomb for iPad 1G
+Android 4 ICS aand Jellybean for iPhone 4s/4, iPad 2G
+Android 6 Marshmallow yum! for iPhone 5/5c maybe iPad 3 would run a bit slow... iPad 4 on the other hand has a 1.3 ghz clock speed with a gig of ram
