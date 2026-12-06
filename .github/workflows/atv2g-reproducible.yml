@@ -1,0 +1,98 @@
+name: Apple TV 2G reproducible build
+
+on:
+  push:
+    branches:
+      - "a4linux/**"
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ARM_RELEASE: "14.2.rel1"
+  ARM_ARCHIVE_SHA256: "62a63b981fe391a9cbad7ef51b17e49aeaa3e7b0d029b36ca1e9c3b2a9b78823"
+  SCONS_VERSION: "4.8.1"
+
+jobs:
+  build:
+    name: Clean ARM build (${{ matrix.replica }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [a, b]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.14.4"
+
+      - name: Install Linux host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential libpng-dev libssl-dev zlib1g-dev
+          python -m pip install --only-binary=:all: "SCons==$SCONS_VERSION"
+
+      - name: Install the pinned Arm GNU toolchain
+        shell: bash
+        run: |
+          name="arm-gnu-toolchain-$ARM_RELEASE-x86_64-arm-none-eabi"
+          archive="$RUNNER_TEMP/$name.tar.xz"
+          curl --fail --location --retry 3 --output "$archive" \
+            "https://developer.arm.com/-/media/Files/downloads/gnu/$ARM_RELEASE/binrel/$name.tar.xz"
+          printf '%s  %s\n' "$ARM_ARCHIVE_SHA256" "$archive" | sha256sum --strict --check
+          tar -xJf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/$name/bin" >> "$GITHUB_PATH"
+
+      - name: Build and inspect Apple TV 2G
+        run: python scripts/build-atv2g.py --output "$RUNNER_TEMP/freeiboot"
+
+      - name: Upload firmware and manifest
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: atv2g-${{ matrix.replica }}
+          path: ${{ runner.temp }}/freeiboot/artifacts
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload build and inspection logs
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: logs-${{ matrix.replica }}
+          path: ${{ runner.temp }}/freeiboot/logs
+          if-no-files-found: ignore
+          retention-days: 7
+
+  compare:
+    name: Compare both firmware SHA-256 hashes
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          pattern: atv2g-*
+          path: ${{ runner.temp }}/freeiboot-replicas
+          merge-multiple: false
+
+      - name: Recompute and compare checksums
+        shell: bash
+        run: |
+          for replica in a b; do
+            (
+              cd "$RUNNER_TEMP/freeiboot-replicas/atv2g-$replica"
+              sha256sum --strict --check SHA256SUMS
+              sha256sum atv_2g_openiboot atv_2g_openiboot.bin > "$RUNNER_TEMP/$replica.sha256"
+            )
+          done
+          diff -u "$RUNNER_TEMP/a.sha256" "$RUNNER_TEMP/b.sha256"
+          cat "$RUNNER_TEMP/a.sha256" | tee -a "$GITHUB_STEP_SUMMARY"
