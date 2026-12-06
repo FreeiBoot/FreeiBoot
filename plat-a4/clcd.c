@@ -309,15 +309,15 @@ int displaypipe_init() {
 		uint32_t some_value = GET_REG(RGBOUT + 0x54);
 		SET_REG(RGBOUT + 0x54, some_value & 0xFFFE0F00);
 		uint32_t i;
-		for (i = 0; i <= 0x100; i++) {
+		for (i = 0; i < ARRAY_SIZE(atv_values); i++) {
 			SET_REG(RGBOUT + 0x54, i | some_value | 0x14000);
 			SET_REG(RGBOUT + 0x58, atv_values[i] & 0xFFFFF);
 		}
-		for (i = 0; i <= 0x100; i++) {
+		for (i = 0; i < ARRAY_SIZE(atv_values); i++) {
 			SET_REG(RGBOUT + 0x54, i | some_value | 0x15000);
 			SET_REG(RGBOUT + 0x58, atv_values[i] & 0xFFFFF);
 		}
-		for (i = 0; i <= 0x100; i++) {
+		for (i = 0; i < ARRAY_SIZE(atv_values); i++) {
 			SET_REG(RGBOUT + 0x54, i | some_value | 0x16000);
 			SET_REG(RGBOUT + 0x58, atv_values[i] & 0xFFFFF);
 		}

@@ -1526,16 +1526,16 @@ static MLOCK_T magic_init_mutex;
 #endif /* USE_LOCKS */
 
 #if USE_LOCKS && HAVE_MORECORE
-#define ACQUIRE_MORECORE_LOCK()    ACQUIRE_LOCK(&morecore_mutex);
-#define RELEASE_MORECORE_LOCK()    RELEASE_LOCK(&morecore_mutex);
+#define ACQUIRE_MORECORE_LOCK()    ((void)ACQUIRE_LOCK(&morecore_mutex))
+#define RELEASE_MORECORE_LOCK()    ((void)RELEASE_LOCK(&morecore_mutex))
 #else /* USE_LOCKS && HAVE_MORECORE */
 #define ACQUIRE_MORECORE_LOCK()
 #define RELEASE_MORECORE_LOCK()
 #endif /* USE_LOCKS && HAVE_MORECORE */
 
 #if USE_LOCKS
-#define ACQUIRE_MAGIC_INIT_LOCK()  ACQUIRE_LOCK(&magic_init_mutex);
-#define RELEASE_MAGIC_INIT_LOCK()  RELEASE_LOCK(&magic_init_mutex);
+#define ACQUIRE_MAGIC_INIT_LOCK()  ((void)ACQUIRE_LOCK(&magic_init_mutex))
+#define RELEASE_MAGIC_INIT_LOCK()  ((void)RELEASE_LOCK(&magic_init_mutex))
 #else  /* USE_LOCKS */
 #define ACQUIRE_MAGIC_INIT_LOCK()
 #define RELEASE_MAGIC_INIT_LOCK()
@@ -2194,7 +2194,7 @@ static int has_segment_link(mstate m, msegmentptr ss) {
 #define GLOBALLY_INITIALIZE() (mparams.page_size == 0 && init_mparams())
 
 #define PREACTION(M)  ((GLOBALLY_INITIALIZE() || use_lock(M))? ACQUIRE_LOCK(&(M)->mutex) : 0)
-#define POSTACTION(M) { if (use_lock(M)) RELEASE_LOCK(&(M)->mutex); }
+#define POSTACTION(M) { if (use_lock(M)) (void)RELEASE_LOCK(&(M)->mutex); }
 #else /* USE_LOCKS */
 
 #ifndef PREACTION

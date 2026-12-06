@@ -143,13 +143,13 @@ struct Event {
 	uint64_t	interval;
 	EventHandler	handler;
 	void*		opaque;
-};
+} __attribute__ ((packed, aligned(4)));
 
 typedef struct TaskDescriptor {
 	uint32_t		identifier1;
 	LinkedList		taskList;
 	LinkedList		runqueueList;
-	TaskState		state;
+	uint32_t		state;
 	uint32_t		criticalSectionNestCount;
 	TaskRegisterState	savedRegisters;
 	Event			sleepEvent;
@@ -163,7 +163,15 @@ typedef struct TaskDescriptor {
 	uint32_t		identifier2;
 
 	uint32_t		wasWoken;
-} __attribute__ ((packed)) TaskDescriptor;
+} __attribute__ ((packed, aligned(4))) TaskDescriptor;
+
+#ifdef CONFIG_ARM
+/* The ARM context switch uses the offsets in openiboot.S.h. */
+_Static_assert(offsetof(TaskDescriptor, criticalSectionNestCount) == 0x18, "ARM task critical-section offset");
+_Static_assert(offsetof(TaskDescriptor, savedRegisters) == 0x1c, "ARM task saved-register offset");
+_Static_assert(offsetof(TaskDescriptor, sleepEvent) == 0x44, "ARM task sleep-event offset");
+_Static_assert(sizeof(Event) == 0x20, "ARM task sleep-event size");
+#endif
 
 extern TaskDescriptor* CurrentRunning;
 

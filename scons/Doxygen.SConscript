@@ -78,7 +78,7 @@ def DoxyfileParse(file_contents):
          append_data( data, key, new_data, '\\' )
 
    # compress lists of len 1 into single strings
-   for k, v in data.items():
+   for k, v in list(data.items()):
       if len(v) == 0:
          data.pop(k)
 
@@ -109,7 +109,7 @@ def DoxySourceScan(node, env, path):
 
    sources = []
 
-   data = DoxyfileParse(node.get_contents())
+   data = DoxyfileParse(node.get_contents().decode("utf-8"))
 
    recursive = data.get("RECURSIVE") == "YES"
 
@@ -153,7 +153,7 @@ def DoxyEmitter(source, target, env):
       "XML": ("NO", "xml"),
    }
 
-   data = DoxyfileParse(source[0].get_contents())
+   data = DoxyfileParse(source[0].get_contents().decode("utf-8"))
 
    targets = []
    out_dir = data.get("OUTPUT_DIRECTORY", ".")

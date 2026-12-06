@@ -165,10 +165,11 @@ void mcu_run(uint32_t _V) {
 					break;
 				case 5:
 					jj |= read;
+					break;
 				default:
 					if(ii < jj+6) {
 						if(ii <= 0x25)
-							(&(buffer.type))[ii-5] = read;
+							buffer.data[ii-6] = read;
 						break;
 					} else
 						goto_no_calc = 1;

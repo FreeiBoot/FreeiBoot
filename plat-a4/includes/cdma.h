@@ -32,7 +32,10 @@ typedef struct dmaAES_CRYPTO {
 	uint32_t unkn13;
 	uint32_t unkn14;
 	uint32_t unkn15;
-} __attribute__((packed)) dmaAES_CRYPTO;
+} __attribute__((packed, aligned(4))) dmaAES_CRYPTO;
+
+_Static_assert(sizeof(dmaAES_CRYPTO) == 0x40, "A4 DMA AES descriptor size");
+_Static_assert(offsetof(dmaAES_CRYPTO, unkn8) == 0x20, "A4 DMA AES descriptor word offset");
 
 int dma_setup();
 signed int dma_init_channel(uint8_t direction, uint32_t channel, DMASegmentInfo* segmentsInfo,

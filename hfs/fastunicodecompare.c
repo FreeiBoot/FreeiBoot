@@ -375,9 +375,10 @@ uint16_t gLowerCaseTable[] = {
             0xFFF8, 0xFFF9, 0xFFFA, 0xFFFB, 0xFFFC, 0xFFFD, 0xFFFE, 0xFFFF,
 };
 
-int32_t FastUnicodeCompare ( register uint16_t str1[], register uint16_t length1,
-                            register uint16_t str2[], register uint16_t length2)
+int32_t FastUnicodeCompare (const HFSUniStr255 *str1, const HFSUniStr255 *str2)
 {
+    uint16_t index1 = 0;
+    uint16_t index2 = 0;
     register uint16_t     c1,c2;
     register uint16_t     temp;
     register uint16_t*    lowerCaseTable;
@@ -387,15 +388,13 @@ int32_t FastUnicodeCompare ( register uint16_t str1[], register uint16_t length1
     while (1) {
         c1 = 0;
         c2 = 0;
-        while (length1 && c1 == 0) {
-            c1 = *(str1++);
-            --length1;
+        while (index1 < str1->length && c1 == 0) {
+            c1 = str1->unicode[index1++];
             if ((temp = lowerCaseTable[c1>>8]) != 0)
                 c1 = lowerCaseTable[temp + (c1 & 0x00FF)];
         }
-        while (length2 && c2 == 0) {
-            c2 = *(str2++);
-            --length2;
+        while (index2 < str2->length && c2 == 0) {
+            c2 = str2->unicode[index2++];
             if ((temp = lowerCaseTable[c2>>8]) != 0)
                 c2 = lowerCaseTable[temp + (c2 & 0x00FF)];
         }
