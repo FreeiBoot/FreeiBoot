@@ -292,7 +292,7 @@ void L2V_Search(GCReadC* _c)
 							system_panic("_c->next_nOfs) <= c->nodeSize - sizeof(lPtr_t)\n");
 				}
 
-				if (Span == 0);
+				if (Span == 0)
 					system_panic("L2V_Search fail!!\r\n");
 
 				if (targTofs >= (Span + nextSpan))

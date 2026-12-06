@@ -57,9 +57,11 @@ typedef struct _BootEntry
 
 error_t chainload(uint32_t address);
 error_t chainload_image(char *name);
+#ifndef CONFIG_ATV_2G
 void set_kernel(void* location, int size);
 void set_ramdisk(void* location, int size);
 void boot_linux(const char* args, uint32_t mach_id);
+#endif
 
 BootEntry *setup_root();
 BootEntry *setup_current();

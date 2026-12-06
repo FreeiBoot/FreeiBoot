@@ -133,13 +133,13 @@ error_t block_device_setup(block_device_t *_bdev)
 						}
 					}
 					LwVMPartitionRecord *record = &_bdev->lwvm.partitions[i];
-					char *string = malloc(sizeof(record->partitionName)/2);
+					char string[sizeof(record->partitionName)/2 + 1];
 					memset(string, 0, sizeof(string));
-					for (j = 0; record->partitionName[j*2] != 0; j++) {
+					for (j = 0; j < sizeof(string)-1 && record->partitionName[j*2] != 0; j++) {
 						string[j] = record->partitionName[j*2];
 					}
 					bufferPrintf("bdev: partition id: %d, name: %s, range: %u - %u\r\n", i, string, (uint32_t)record->begin, (uint32_t)record->end);
-					free(string);
+
 					if(i == 8)
 						break;
 				}

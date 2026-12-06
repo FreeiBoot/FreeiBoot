@@ -190,7 +190,7 @@ static int catalogCompareCS(BTKey* vLeft, BTKey* vRight) {
 	} else if(left->parentID > right->parentID) {
 		return 1;
 	} else {
-		return FastUnicodeCompare(left->nodeName.unicode, left->nodeName.length, right->nodeName.unicode, right->nodeName.length);
+		return FastUnicodeCompare(&left->nodeName, &right->nodeName);
 	}
 }
 

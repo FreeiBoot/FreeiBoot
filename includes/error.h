@@ -64,6 +64,7 @@ enum
 	ENOENT = ERROR(3),          /* No such file */
 	ENOMEM = ERROR(4),          /* Out of Memory */
 	ETIMEDOUT = ERROR(5),       /* Timed out */
+	ENOTSUP = ERROR(6),         /* Operation not supported */
 };
 
 typedef uint32_t error_t;

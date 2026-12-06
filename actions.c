@@ -45,6 +45,7 @@
 #define MACH_ID MACH_APPLE_IPHONE
 #endif
 
+#ifndef CONFIG_ATV_2G
 #ifndef INITRD_LOAD
 #ifdef CONFIG_S5L8720
 #define INITRD_LOAD (RAMStart + 0x07000000)
@@ -180,6 +181,7 @@ struct atag {
 		struct atag_iphone_cal_data  mt_cal;
 	} u;
 };
+#endif
 
 error_t chainload(uint32_t address)
 {
@@ -206,6 +208,7 @@ error_t chainload_image(char* name)
 	return chainload((uint32_t)imageData);
 }
 
+#ifndef CONFIG_ATV_2G
 #define tag_next(t)     ((struct atag *)((uint32_t *)(t) + (t)->hdr.size))
 #define tag_size(type)  ((sizeof(struct atag_header) + sizeof(struct type)) >> 2)
 static struct atag *params; /* used to point at the current tag */
@@ -494,6 +497,7 @@ void boot_linux(const char* args, uint32_t mach_type) {
 		: "r"(exec_at), "r"(mach_type), "r"(0x100)
 	    );
 }
+#endif
 
 static BootEntry rootEntry;
 static BootEntry *currentEntry;
@@ -629,6 +633,11 @@ error_t setup_boot()
 		return chainload_image(currentEntry->path);
 
 	case kBootLinux:
+#ifdef CONFIG_ATV_2G
+		/* The legacy handoff needs a validated memory map and reserved boot data. */
+		bufferPrintf("setup: Linux boot is unavailable on Apple TV 2G.\r\n");
+		return ENOTSUP;
+#else
 		{
 			if(currentEntry->kernel == NULL)
 			{
@@ -669,6 +678,7 @@ error_t setup_boot()
 
 			return SUCCESS;
 		}
+#endif
 
 	case kBootChainload:
 		{
@@ -816,10 +826,9 @@ static error_t cmd_setup_boot(int argc, char **argv)
 		bufferPrintf("Usage: %s\n", argv[0]);
 		return EINVAL;
 	}
-	else
-		setup_boot();
 
-	return SUCCESS;
+	error_t result = setup_boot();
+	return result == ENOTSUP ? result : SUCCESS;
 }
 COMMAND("boot", "Boot the current boot entry.", cmd_setup_boot);
 

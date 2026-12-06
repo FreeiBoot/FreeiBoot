@@ -32,7 +32,11 @@ typedef struct _vfl_vsvfl_context
 	uint32_t version;				// 0x7F4
 	uint32_t checksum1;				// 0x7F8
 	uint32_t checksum2;				// 0x7FC
-} __attribute__((packed)) vfl_vsvfl_context_t;
+} __attribute__((packed, aligned(4))) vfl_vsvfl_context_t;
+
+_Static_assert(sizeof(vfl_vsvfl_context_t) == 0x800, "VSVFL context size on disk");
+_Static_assert(offsetof(vfl_vsvfl_context_t, control_block) == 0x69a, "VSVFL control-block offset");
+_Static_assert(offsetof(vfl_vsvfl_context_t, checksum1) == 0x7f8, "VSVFL checksum offset");
 
 typedef struct _vfl_vsvfl_spare_data
 {
@@ -507,12 +511,12 @@ static error_t vsvfl_replace_bad_block(vfl_vsvfl_device_t *_vfl, uint32_t _ce, u
 		uint32_t bank = _ce + _vfl->geometry.num_ce * (i / reserved_blocks_per_bank);
 		uint32_t block_number = curVFLCxt->reserved_block_pool_start + (i % reserved_blocks_per_bank);
 		uint32_t pBlock;
-		virtual_block_to_physical_block(_vfl, bank, block_number, &pBlock);
+		CHAIN_FAIL(virtual_block_to_physical_block(_vfl, bank, block_number, &pBlock));
 		_vfl->bbt[_ce][pBlock] &= ~(1 << (pBlock & 7));
 	}
 
 	uint32_t vBank = 0, vBlock;
-	physical_block_to_virtual_block(_vfl, _block, &vBank, &vBlock);
+	CHAIN_FAIL(physical_block_to_virtual_block(_vfl, _block, &vBank, &vBlock));
 	while(curVFLCxt->replaced_block_count[vBank] < (_vfl->geometry.blocks_per_bank_vfl - curVFLCxt->reserved_block_pool_start)) {
 		uint32_t weirdBlock = curVFLCxt->replaced_block_count[vBank] + (_vfl->geometry.blocks_per_bank_vfl - curVFLCxt->reserved_block_pool_start) * vBank;
 		if(curVFLCxt->reserved_block_pool_map[weirdBlock] == 0xFFF0) {
@@ -563,7 +567,7 @@ static error_t vfl_vsvfl_erase_single_block(vfl_device_t *_vfl, uint32_t _vbn, i
 		uint32_t pBlock, pCE, blockRemapped;
 
 		// Find the physical block before bad-block remapping.
-		virtual_block_to_physical_block(vfl, bank, _vbn, &pBlock);
+		CHAIN_FAIL(virtual_block_to_physical_block(vfl, bank, _vbn, &pBlock));
 		pCE = bank % vfl->geometry.num_ce;
 		vfl->blockBuffer[bank] = pBlock;
 
@@ -603,7 +607,7 @@ static error_t vfl_vsvfl_erase_single_block(vfl_device_t *_vfl, uint32_t _vbn, i
 	for (bank = 0; bank < vfl->geometry.banks_total; bank++) {
 		uint32_t pBlock, pCE, tries;
 
-		virtual_block_to_physical_block(vfl, bank, _vbn, &pBlock);
+		CHAIN_FAIL(virtual_block_to_physical_block(vfl, bank, _vbn, &pBlock));
 		pCE = bank % vfl->geometry.num_ce;
 
 		// Try to erase each block at most 3 times.
@@ -1025,7 +1029,7 @@ static error_t vfl_vsvfl_open(vfl_device_t *_vfl, nand_device_t *_nand)
 				if(mapEntry < vfl->geometry.blocks_per_ce) {
 					pBlock = mapEntry;
 				} else if(mapEntry > 0xFFF0) {
-					virtual_block_to_physical_block(vfl, ce + bank * vfl->geometry.num_ce, num_reserved + i, &pBlock);
+					CHAIN_FAIL(virtual_block_to_physical_block(vfl, ce + bank * vfl->geometry.num_ce, num_reserved + i, &pBlock));
 				} else {
 					system_panic("vsvfl: bad map table: CE %d, entry %d, value 0x%08x\r\n",
 						ce, bank * num_non_reserved + i, mapEntry);
